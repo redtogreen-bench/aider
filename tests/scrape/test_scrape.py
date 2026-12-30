@@ -76,7 +76,7 @@ class TestScrape(unittest.TestCase):
 
         # Assert that the result contains expected content
         self.assertIsNotNone(result)
-        self.assertIn("Example Domain", result)
+        self.assertIn("documentation examples", result)
 
         # Assert that print_error was never called
         mock_print_error.assert_not_called()

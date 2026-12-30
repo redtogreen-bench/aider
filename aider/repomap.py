@@ -286,7 +286,13 @@ class RepoMap:
 
         # Run the tags queries
         query = language.query(query_scm)
-        captures = query.captures(tree.root_node)
+        if hasattr(query, "captures"):
+            captures = query.captures(tree.root_node)
+        else:
+            # tree-sitter >= 0.25 moved captures() to QueryCursor
+            from tree_sitter import QueryCursor
+
+            captures = QueryCursor(query).captures(tree.root_node)
 
         saw = set()
         if USING_TSL_PACK:
